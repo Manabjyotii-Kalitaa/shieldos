@@ -5,7 +5,7 @@ import { ROLES } from "../../config/roles"
 import { Save, Trash2 } from 'lucide-react'
 import useTitle from '../../hooks/useTitle.jsx'
 
-    
+
 
 const USER_REGEX = /^[A-z]{3,20}$/
 const PWD_REGEX = /^[A-z0-9!@#$%]{4,12}$/
@@ -13,6 +13,7 @@ const PWD_REGEX = /^[A-z0-9!@#$%]{4,12}$/
 const EditUserForm = ({ user }) => {
 
     useTitle('ShieldOS | Member')
+    const isProtectedAdmin = user.username?.trim().toLowerCase() === 'admin'
 
     const [updateUser, {
         isLoading,
@@ -113,25 +114,30 @@ const EditUserForm = ({ user }) => {
             <form className="customform" onSubmit={e => e.preventDefault()}>
                 <div className="customform__title-row">
                     <h2>Edit Member details</h2>
-                    <div className="customform__action-buttons">
-                        <button
-                            type="button"
-                            className="customform__btn customform__btn--save"
-                            title="Save"
-                            onClick={onSaveUserClicked}
-                            disabled={!canSave}
-                        >
-                            <Save size={18} />
-                        </button>
-                        <button
-                            type="button"
-                            className="customform__btn customform__btn--delete"
-                            title="Delete"
-                            onClick={onDeleteUserClicked}
-                        >
-                            <Trash2 size={18} />
-                        </button>
-                    </div>
+                    {!isProtectedAdmin && (
+                        <div className="customform__action-buttons">
+                            <button
+                                type="button"
+                                className="customform__btn customform__btn--save"
+                                title="Save"
+                                onClick={onSaveUserClicked}
+                                disabled={!canSave}
+                            >
+                                <Save size={18} />
+                            </button>
+
+                            <button
+                                type="button"
+                                className="customform__btn customform__btn--delete"
+                                title="Delete"
+                                disabled={!canDelete}
+                                onClick={onDeleteUserClicked}
+                            >
+                                <Trash2 size={18} />
+                            </button>
+
+                        </div>
+                    )}
                 </div>
 
                 <div className="customform__group">
