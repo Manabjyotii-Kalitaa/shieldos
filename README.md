@@ -1,19 +1,25 @@
-# React + Vite
+# 🛡️ ShieldOS — Security Operations & Reporting Dashboard (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**ShieldOS** is a full-stack security operations, shift task management, and incident reporting web application (demo) built for corporate and industrial security teams. This repository contains the **React + Vite** frontend client.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Key Features
 
-## React Compiler
+- **Role-Based Access Control (RBAC):** Supports granular permissions across `Security` (Guard), `Supervisor`, and `Securityofficer` (Admin) roles with protected routes and primary `Admin` account safeguards.
+- **JWT Authentication & Silent Token Refresh:** Secure access token handling in memory with automatic refresh token rotation via RTK Query base query interceptors and persistent session recovery (`PersistLogin`).
+- **AI Operations Assistant (MCP-Powered):** Floating chat assistant connected to a Model Context Protocol (MCP) backend that allows authorized staff to query logs, draft reports, and assign tasks using natural language.
+- **Incident Reporting & Task Workflows:** Full CRUD management for shift tasks and security incident reports with completion status tracking (`Open` / `Completed`) and timestamped audit trails.
+- **Responsive Dark-Mode UI:** Custom glassmorphic slate/cyan theme designed for both control-room monitors and mobile patrol devices, featuring touch-friendly horizontal-scrolling data tables.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework:** React (Vite)
+- **State Management & Data Fetching:** Redux Toolkit & RTK Query
+- **Routing:** React Router DOM (v6+)
+- **Icons & Styling:** Lucid icons, Custom CSS3 (CSS Grid & Flexbox)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
