@@ -412,6 +412,26 @@ a {
     border: 1px solid #1e293b;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #0f172a;
+}
+
+.customtable-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.customtable-wrapper::-webkit-scrollbar-track {
+    background: #0f172a;
+    border-radius: 0 0 12px 12px;
+}
+
+.customtable-wrapper::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 999px;
+}
+
+.customtable-wrapper::-webkit-scrollbar-thumb:hover {
+    background-color: #38bdf8;
 }
 
 .customtable {
@@ -551,49 +571,36 @@ a {
     transform: none;
 }
 
-/* Table Responsive Column Layouts */
+/* Table Responsive Column Layouts (Horizontal Scroll on Small Screens) */
+.customtable--users {
+    min-width: 420px;
+    grid-template-columns: 1fr 2fr 0.7fr;
+}
+
+.customtable--reports {
+    min-width: 720px;
+    grid-template-columns: 1fr 1.4fr 2fr 1.2fr 0.7fr;
+}
+
+.customtable--tasks {
+    min-width: 760px;
+    grid-template-columns: 1.1fr 1.8fr 1.2fr 1.2fr 1fr 0.7fr;
+}
+
+.customtable__glimpse {
+    display: block;
+}
+
+.customtable__created,
+.customtable__updated,
+.customtable__owner,
+.customtable__status {
+    display: grid;
+}
+
 @media screen and (max-width: 599px) {
     .customtable-wrapper {
         border-radius: 8px;
-    }
-
-    .customtable--users {
-        grid-template-columns: 1fr 1.4fr auto;
-    }
-
-    .customtable--reports,
-    .customtable--tasks {
-        grid-template-columns: 1fr 1.5fr auto;
-    }
-
-    .customtable__glimpse,
-    .customtable__created,
-    .customtable__updated,
-    .customtable__owner,
-    .customtable__status {
-        display: none;
-    }
-}
-
-@media screen and (min-width: 600px) and (max-width: 991px) {
-    .customtable--users {
-        grid-template-columns: 1fr 2fr auto;
-    }
-
-    .customtable--reports,
-    .customtable--tasks {
-        grid-template-columns: 1fr 1.6fr 1.1fr auto;
-    }
-
-    .customtable__created {
-        display: grid;
-    }
-
-    .customtable__glimpse,
-    .customtable__updated,
-    .customtable__owner,
-    .customtable__status {
-        display: none;
     }
 }
 
@@ -609,29 +616,6 @@ a {
 
     .customtable__th {
         font-size: 0.82rem;
-    }
-
-    .customtable--users {
-        grid-template-columns: 1fr 2fr 0.7fr;
-    }
-
-    .customtable--reports {
-        grid-template-columns: 1fr 1.4fr 2fr 1.2fr 0.7fr;
-    }
-
-    .customtable--tasks {
-        grid-template-columns: 1.1fr 1.8fr 1.2fr 1.2fr 1fr 0.7fr;
-    }
-
-    .customtable__glimpse {
-        display: block;
-    }
-
-    .customtable__created,
-    .customtable__updated,
-    .customtable__owner,
-    .customtable__status {
-        display: grid;
     }
 }
 

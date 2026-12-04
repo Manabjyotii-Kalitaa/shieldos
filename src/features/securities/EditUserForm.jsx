@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { useUpdateUserMutation, useDeleteUserMutation } from "./usersApiSlice"
+import useAuth from '../../hooks/useAuth.jsx'
 import { useNavigate } from "react-router-dom"
 import { ROLES } from "../../config/roles"
 import { Save, Trash2 } from 'lucide-react'
@@ -13,6 +14,7 @@ const PWD_REGEX = /^[A-z0-9!@#$%]{4,12}$/
 const EditUserForm = ({ user }) => {
 
     useTitle('ShieldOS | Member')
+    const { isOfficer } = useAuth()
     const isProtectedAdmin = user.username?.trim().toLowerCase() === 'admin'
 
     const [updateUser, {
@@ -23,10 +25,13 @@ const EditUserForm = ({ user }) => {
     }] = useUpdateUserMutation()
 
     const [deleteUser, {
+        isLoading: isDelLoading,
         isSuccess: isDelSuccess,
         isError: isDelError,
         error: delerror
     }] = useDeleteUserMutation()
+
+    const canDelete = isOfficer && !isDelLoading
 
     const navigate = useNavigate()
 
@@ -46,7 +51,7 @@ const EditUserForm = ({ user }) => {
     }, [password])
 
     useEffect(() => {
-        console.log(isSuccess)
+        // console.log(isSuccess)
         if (isSuccess || isDelSuccess) {
             setUsername('')
             setPassword('')
