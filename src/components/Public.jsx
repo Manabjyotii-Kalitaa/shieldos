@@ -1,26 +1,76 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import {
+    LogIn,
+    KeyRound,
+    Copy,
+    Check,
+    Bot,
+    FileCheck2,
+    ShieldAlert,
+    Lock,
+    FileSpreadsheet,
+    ClipboardCheck,
+    Users,
+    Cpu,
+    Layers
+} from 'lucide-react'
 import useTitle from '../hooks/useTitle.jsx'
 
-const CORE_FEATURES = [
+const FEATURE_PILLARS = [
     {
-        title: 'Multi-Tier Role-Based Access Control (RBAC)',
-        description:
-            'Dedicated workflows and strict permission boundaries ensuring every team member accesses only the actions they are authorized to perform.',
+        category: 'AI & Compliance Intelligence',
+        icon: Cpu,
+        items: [
+            {
+                icon: Bot,
+                title: 'AI Operations Assistant',
+                description:
+                    'Manage operations using plain English. Generate incident reports, assign shift tasks, and query live records instantly through an embedded assistant powered by the Model Context Protocol (MCP).',
+            },
+            {
+                icon: FileCheck2,
+                title: 'Automated SOP Compliance Auditing',
+                description:
+                    'Upload Standard Operating Procedure PDFs and automatically audit incident reports using vector search. Detects policy breaches and generates structured violation breakdowns citing exact SOP clauses.',
+            },
+        ],
     },
     {
-        title: 'AI Operations Assistant (MCP-Powered)',
-        description:
-            'Manage operations using plain English. Generate incident reports, assign shift tasks, and query live records instantly through an embedded assistant powered by the Model Context Protocol (MCP).',
-    },
-    {
-        title: 'Shift & Task Orchestration',
-        description:
-            'Assign, track, and update site tasks across personnel in real time so critical security checks and follow-ups stay accountable.',
-    },
-    {
-        title: 'Centralized Team Management',
-        description:
-            'Authorized members can onboard new personnel and configure role permissions in seconds.',
+        category: 'Operations, Evidence & Access Control',
+        icon: Layers,
+        items: [
+            {
+                icon: ShieldAlert,
+                title: 'Multi-Tier Role-Based Access Control (RBAC)',
+                description:
+                    'Dedicated workflows and strict permission boundaries ensuring every team member accesses only the actions they are authorized to perform.',
+            },
+            {
+                icon: Lock,
+                title: 'Protected Multimedia Evidence',
+                description:
+                    'Attach photos and PDF documents directly to incident reports, with full resolution access restricted to Security Officers while lower tiers retain secure preview-only protection.',
+            },
+            {
+                icon: FileSpreadsheet,
+                title: 'Custom Excel & PDF Reporting',
+                description:
+                    'Filter incident logs by day, week, month, or all time and export tailored datasets with custom column selection into formatted Excel spreadsheets or print-ready PDFs.',
+            },
+            {
+                icon: ClipboardCheck,
+                title: 'Shift & Task Orchestration',
+                description:
+                    'Assign, track, and update site tasks across personnel in real time so critical security checks and follow-ups stay accountable.',
+            },
+            {
+                icon: Users,
+                title: 'Centralized Team Management',
+                description:
+                    'Authorized members can onboard new personnel and configure role permissions in seconds.',
+            },
+        ],
     },
 ]
 
@@ -34,220 +84,126 @@ const DEMO_ACCOUNTS = [
 
 const Public = () => {
     useTitle('ShieldOS')
+    const [copiedUser, setCopiedUser] = useState('')
 
-    const content = (
+    const handleCopy = (acc) => {
+        navigator.clipboard?.writeText(`${acc.username.trim()} / ${acc.password.trim()}`)
+        setCopiedUser(acc.username)
+        setTimeout(() => setCopiedUser(''), 2000)
+    }
+
+    return (
         <main className="public-page">
-            <section className="customform">
-                <header className="customform__title-row">
-                    <img
-                        src="/img/logo1.png"
-                        alt="Shield Logo"
-                        style={{
-                            width: '32px',
-                            height: '32px',
-                            objectFit: 'contain',
-                            filter: 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.45))',
-                        }}
-                    />
-                    <h2>
-                        Welcome to <span className="nowrap">ShieldOS!</span>
-                    </h2>
-                </header>
+            <div className="public__split-layout">
+                {/* Left Column: Sticky Brand, Login & Demo Box */}
+                <aside className="customform public__sidebar">
+                    <header className="public__brand-header">
+                        
 
-                <div className="customform__group">
-                    <p
-                        className="customform__label"
-                        style={{ fontSize: '1rem', lineHeight: '1.5', marginBottom: '0.75rem' }}
-                    >
-                        ShieldOS — AI enabled Security Operations &amp; Incident Reporting Demo Platform.
-                    </p>
-
-                    <div
-                        className="customform__input"
-                        style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '0.75rem',
-                            padding: '1rem',
-                        }}
-                    >
-                        <span
-                            style={{
-                                fontSize: '0.8rem',
-                                fontWeight: 700,
-                                letterSpacing: '0.06em',
-                                textTransform: 'uppercase',
-                                color: '#38bdf8',
-                            }}
-                        >
-                            Core Product Features
-                        </span>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                                gap: '0.75rem',
-                            }}
-                        >
-                            {CORE_FEATURES.map((feature) => (
-                                <div
-                                    key={feature.title}
-                                    style={{
-                                        padding: '0.85rem 1rem',
-                                        borderRadius: '8px',
-                                        background: 'rgba(15, 23, 42, 0.55)',
-                                        border: '1px solid rgba(56, 189, 248, 0.22)',
-                                        borderLeft: '3px solid #38bdf8',
-                                    }}
-                                >
-                                    <h3
-                                        style={{
-                                            margin: '0 0 0.35rem 0',
-                                            fontSize: '0.95rem',
-                                            fontWeight: 600,
-                                            color: '#f8fafc',
-                                        }}
-                                    >
-                                        {feature.title}
-                                    </h3>
-                                    <p
-                                        style={{
-                                            margin: 0,
-                                            fontSize: '0.85rem',
-                                            lineHeight: '1.5',
-                                            color: '#cbd5e1',
-                                        }}
-                                    >
-                                        {feature.description}
-                                    </p>
-                                </div>
-                            ))}
+                        <div className="public__brand-row">
+                            <img
+                                src="/img/logo1.png"
+                                alt="ShieldOS Logo"
+                                className="public__logo"
+                            />
+                            <h1 className="public__title">
+                                <span className="nowrap">ShieldOS</span>
+                            </h1>
                         </div>
-                    </div>
-                </div>
 
-                <footer
-                    className="customform__submit-row"
-                    style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        textAlign: 'center',
-                        gap: '0.35rem',
-                    }}
-                >
+                        <p className="public__subtitle">
+                            AI-enabled Security Operations &amp; Incident Reporting platform with agent orchestration and automated SOP compliance auditing.
+                        </p>
+                    </header>
+
                     <Link
                         to="/login"
-                        className="customform__btn customform__btn--save"
-                        style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+                        className="customform__btn customform__btn--save public__login-btn"
                     >
+                        <LogIn size={17} />
                         Member Login
                     </Link>
-                    <small
-                        style={{
-                            fontSize: '0.75rem',
-                            color: '#94a3b8',
-                        }}
-                    >
-                        Go to login page
-                    </small>
-                </footer>
 
-                {/* Quick Demo Access Box for Recruiters */}
-                <div
-                    style={{
-                        marginTop: '1.25rem',
-                        padding: '1rem',
-                        borderRadius: '8px',
-                        background: 'rgba(15, 23, 42, 0.65)',
-                        border: '1px solid rgba(56, 189, 248, 0.3)',
-                    }}
-                >
-                    <div
-                        style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            marginBottom: '0.75rem',
-                        }}
-                    >
-                        <span
-                            style={{
-                                fontSize: '0.8rem',
-                                fontWeight: 700,
-                                letterSpacing: '0.06em',
-                                textTransform: 'uppercase',
-                                color: '#38bdf8',
-                            }}
-                        >
+                    <div className="public__demo-box">
+                        <span className="public__section-tag">
+                            <KeyRound size={14} />
                             Quick Demo Access
                         </span>
-                        <span
-                            style={{
-                                fontSize: '0.75rem',
-                                color: '#94a3b8',
-                            }}
-                        >
-                            Use &ldquo;these credentials&rdquo; to login
-                        </span>
-                    </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                         {DEMO_ACCOUNTS.map((acc) => (
-                            <div
-                                key={acc.username}
-                                style={{
-                                    display: 'flex',
-                                    flexWrap: 'wrap',
-                                    justifyContent: 'space-between',
-                                    alignItems: 'center',
-                                    gap: '0.5rem',
-                                    padding: '0.6rem 0.85rem',
-                                    borderRadius: '6px',
-                                    background: 'rgba(2, 6, 23, 0.65)',
-                                    border: '1px solid rgba(148, 163, 184, 0.2)',
-                                }}
-                            >
+                            <div key={acc.username} className="public__demo-item">
                                 <div>
-                                    <div
-                                        style={{
-                                            fontSize: '0.85rem',
-                                            fontWeight: 600,
-                                            color: '#f8fafc',
-                                        }}
-                                    >
-                                        {acc.label}
-                                    </div>
-                                    <code
-                                        style={{
-                                            fontSize: '0.8rem',
-                                            color: '#38bdf8',
-                                        }}
-                                    >
+                                    <div className="public__demo-role">{acc.label}</div>
+                                    <code className="public__demo-creds">
                                         {acc.username} / {acc.password}
                                     </code>
                                 </div>
+                                <button
+                                    type="button"
+                                    onClick={() => handleCopy(acc)}
+                                    className="customform__btn customform__btn--back public__copy-btn"
+                                >
+                                    {copiedUser === acc.username ? (
+                                        <>
+                                            <Check size={13} />
+                                            Copied
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Copy size={13} />
+                                            Copy
+                                        </>
+                                    )}
+                                </button>
                             </div>
                         ))}
-                    </div>
 
-                    <p
-                        style={{
-                            margin: '0.75rem 0 0 0',
-                            fontSize: '0.78rem',
-                            color: '#94a3b8',
-                            textAlign: 'center',
-                        }}
-                    >
-                        Hosted on Render free tier initial wake up may take ~30 seconds.
-                    </p>
-                </div>
-            </section>
+                        <p className="public__render-notice">
+                            Hosted on Render free tier — initial server wake-up may take ~30 seconds.
+                        </p>
+                    </div>
+                </aside>
+
+                {/* Right Column: Categorized Capabilities Showcase */}
+                <section className="customform public__showcase">
+                    {FEATURE_PILLARS.map((pillar) => {
+                        const PillarIcon = pillar.icon
+                        return (
+                            <div key={pillar.category} className="public__pillar">
+                                <div className="public__pillar-header">
+                                    <span className="public__section-tag">
+                                        <PillarIcon size={14} />
+                                        {pillar.category}
+                                    </span>
+                                </div>
+
+                                <div className="public__feature-list">
+                                    {pillar.items.map((feature) => {
+                                        const FeatureIcon = feature.icon
+                                        return (
+                                            <article key={feature.title} className="public__feature-row">
+                                                <div className="public__feature-icon">
+                                                    <FeatureIcon size={18} />
+                                                </div>
+                                                <div>
+                                                    <h2 className="public__feature-title">
+                                                        {feature.title}
+                                                    </h2>
+                                                    <p className="public__feature-desc">
+                                                        {feature.description}
+                                                    </p>
+                                                </div>
+                                            </article>
+                                        )
+                                    })}
+                                </div>
+                            </div>
+                        )
+                    })}
+                </section>
+            </div>
         </main>
     )
-
-    return content
 }
 
 export default Public

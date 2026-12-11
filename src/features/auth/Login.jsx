@@ -7,8 +7,6 @@ import { useLoginMutation } from './authApiSlice.jsx'
 import usePersist from '../../hooks/usePersist.jsx'
 import useTitle from '../../hooks/useTitle.jsx'
 
-
-
 const Login = () => {
     useTitle('ShieldOS | Login')
 
@@ -29,34 +27,47 @@ const Login = () => {
     }, [])
 
     useEffect(() => {
-        setErrMsg('');
+        setErrMsg('')
     }, [username, password])
-
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         try {
-            const { accessToken } = await login({ username, password }).unwrap()
+            const { accessToken } = await login({
+                username: username.trim(),
+                password: password.trim()
+            }).unwrap()
             dispatch(setCredentials({ accessToken }))
             setUsername('')
             setPassword('')
             navigate('/dash')
         } catch (err) {
             if (!err.status) {
-                setErrMsg('No Server Response');
+                setErrMsg('No Server Response')
             } else if (err.status === 400) {
-                setErrMsg('Missing Username or Password');
+                setErrMsg('Missing Username or Password')
             } else if (err.status === 401) {
-                setErrMsg('Unauthorized');
+                setErrMsg('Unauthorized')
             } else {
-                setErrMsg(err.data?.message);
+                setErrMsg(err.data?.message)
             }
-            errRef.current.focus();
+            errRef.current.focus()
         }
     }
 
-    const handleUserInput = (e) => setUsername(e.target.value)
-    const handlePwdInput = (e) => setPassword(e.target.value)
+    const handlePasteCredentials = (e) => {
+        const pastedText = e.clipboardData?.getData('text') || ''
+
+        if (pastedText.includes('/')) {
+            e.preventDefault()
+            const [rawUser = '', rawPass = ''] = pastedText.split('/')
+            setUsername(rawUser.trim())
+            setPassword(rawPass.trim())
+        }
+    }
+
+    const handleUserInput = (e) => setUsername(e.target.value.trim())
+    const handlePwdInput = (e) => setPassword(e.target.value.trim())
     const handleToggle = () => setPersist(prev => !prev)
 
     const errClass = errMsg ? "errmsg" : "offscreen"
@@ -64,7 +75,6 @@ const Login = () => {
     if (isLoading) return <p>Loading...</p>
 
     const content = (
- 
         <section>
             <main className="login">
                 <p ref={errRef} className={errClass} aria-live="assertive">{errMsg}</p>
@@ -85,6 +95,7 @@ const Login = () => {
                             ref={userRef}
                             value={username}
                             onChange={handleUserInput}
+                            onPaste={handlePasteCredentials}
                             autoComplete="off"
                             required
                         />
@@ -99,6 +110,7 @@ const Login = () => {
                             type="password"
                             id="password"
                             onChange={handlePwdInput}
+                            onPaste={handlePasteCredentials}
                             value={password}
                             required
                         />
@@ -129,9 +141,9 @@ const Login = () => {
                 </form>
             </main>
         </section>
-
     )
 
     return content
 }
+
 export default Login

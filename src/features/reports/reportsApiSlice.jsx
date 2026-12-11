@@ -35,13 +35,24 @@ export const reportsApiSlice = apiSlice.injectEndpoints({
                 } else return [{ type: 'Securityreport', id: 'LIST' }]
             }
         }),
+        // addNewreport: builder.mutation({
+        //     query: initialreportData => ({
+        //         url: '/reports',
+        //         method: 'POST',
+        //         body: {
+        //             ...initialreportData,
+        //         }
+        //     }),
+        //     invalidatesTags: [
+        //         { type: 'Securityreport', id: "LIST" }
+        //     ]
+        // }),
+
         addNewreport: builder.mutation({
-            query: initialreportData => ({
+            query: (formData) => ({
                 url: '/reports',
                 method: 'POST',
-                body: {
-                    ...initialreportData,
-                }
+                body: formData
             }),
             invalidatesTags: [
                 { type: 'Securityreport', id: "LIST" }
@@ -57,6 +68,21 @@ export const reportsApiSlice = apiSlice.injectEndpoints({
                 { type: 'Securityreport', id: arg.id }
             ]
         }),
+        
+        uploadSop: builder.mutation({
+            query: (formData) => ({
+                url: '/sop/upload',
+                method: 'POST',
+                body: formData
+            })
+        }),
+        auditReport: builder.mutation({
+            query: (reportId) => ({
+                url: `/sop/audit/${reportId}`,
+                method: 'POST'
+            })
+        }),
+
     }),
 })
 
@@ -64,6 +90,8 @@ export const {
     useGetReportsQuery,
     useAddNewreportMutation,
     useDeletereportMutation,
+    useUploadSopMutation,
+    useAuditReportMutation
 } = reportsApiSlice
 
 // returns the query result object

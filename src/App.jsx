@@ -47,7 +47,9 @@ useTitle('ShieldOS')
                 <Route path='tasks'>
                   <Route index element={<TasksList />} />
                   <Route path=":id" element={<EditTask />} />
+                  <Route element={<RequireAuth allowedRoles={[ROLES.Securityofficer, ROLES.Securitysupervisor]} />}>
                   <Route path="new" element={<NewTask />} />
+                  </Route>
                 </Route>
 
                 <Route path='reports'>
